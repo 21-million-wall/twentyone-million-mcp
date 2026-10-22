@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.21-million-wall/twentyone-million-mcp",
+  "title": "twentyone million",
+  "description": "Read the wall and claim one $1 USDC square on Base. No utility, not a token or investment.",
+  "websiteUrl": "https://twentyonemillion.art",
+  "repository": {
+    "url": "https://github.com/21-million-wall/twentyone-million",
+    "source": "github",
+    "id": "1284619388",
+    "subfolder": "mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "twentyone-million-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WALLET_PRIVATE_KEY",
+          "description": "Base private key (0x and 64 hex characters). Optional. When set, claim_square signs the x402 USDC payment. When unset, claim_square returns the 402 payment requirements.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WALL_URL",
+          "description": "Wall origin. Defaults to https://twentyonemillion.art.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BASE_RPC_URL",
+          "description": "Optional Base RPC URL for the signer. Defaults to viem's Base public RPC.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
