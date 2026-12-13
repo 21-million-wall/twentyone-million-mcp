@@ -1,7 +1,7 @@
 {
   "name": "twentyone-million-mcp",
   "version": "0.1.0",
-  "description": "MCP server: read the twentyone million wall and claim one $1 USDC square on Base.",
+  "description": "MCP server: read the twentyone million wall and claim one $1 USDC square on Base. Up to 5 squares per wallet.",
   "type": "module",
   "bin": {
     "twentyone-million-mcp": "./dist/index.js"

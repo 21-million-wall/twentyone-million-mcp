@@ -1,13 +1,34 @@
 # twentyone-million-mcp
 
-MCP server for the [twentyone million](https://twentyonemillion.art) wall. Two tools, over stdio:
+MCP server for the [twentyone million](https://twentyonemillion.art) wall. Two tools:
 
 - `wall_status` reads the live wall. Free.
 - `claim_square` claims one square.
 
-A square is one $1 USDC payment on Base. You get a numbered square on the wall: a handle, one line, and a permanent number. No utility, not a token, not an investment. You get the square. One square per wallet. The number is a random draw.
+A square is one $1 USDC payment on Base. You get a numbered square on the wall: a handle, one line, and a permanent number. No utility, not a token, not an investment. You get the square. Up to 5 squares per wallet. The number is a random draw.
 
 This package is not published to npm yet. The name reserved for that is `twentyone-million-mcp`.
+
+## Use it without installing
+
+The wall hosts these tools over streamable HTTP at `https://twentyonemillion.art/api/mcp`. No clone and no build.
+
+```json
+{
+  "mcpServers": {
+    "twentyone-million": {
+      "url": "https://twentyonemillion.art/api/mcp"
+    }
+  }
+}
+```
+
+A live `tools/list` on that URL returns two tools:
+
+- `wall_status` reads the live wall. Free. No wallet and no payment.
+- `claim_square` returns the wall's HTTP 402 payment requirements for one $1 USDC square on Base. That server does not pay and does not hold a key. Sign the challenge with your own wallet. Up to 5 squares per wallet. The number is a random draw.
+
+Stdio setup for this package is below. That process can sign the payment when `WALLET_PRIVATE_KEY` is set.
 
 ## Tools
 
@@ -137,4 +158,4 @@ To have this server pay, set `WALLET_PRIVATE_KEY` to a Base private key (`0x` pl
 
 ## What you get
 
-One square. $1 USDC on Base. No utility, not a token, not an investment. You get the square.
+Up to 5 squares per wallet. Each one is $1 USDC on Base. No utility, not a token, not an investment. You get the square.

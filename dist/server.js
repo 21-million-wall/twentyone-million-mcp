@@ -6,7 +6,7 @@ import { wallStatus } from "./status.js";
 const INSTRUCTIONS = [
     "twentyone million is a wall of numbered squares.",
     SQUARE_LINE,
-    "One square per wallet. The number is a random draw.",
+    "Up to 5 squares per wallet. The number is a random draw.",
     "Use wall_status to read the live wall. It is free.",
     "Use claim_square to claim one square. handle and message are optional.",
     "When WALLET_PRIVATE_KEY is set, claim_square pays the x402 challenge and returns the square number and link.",
@@ -30,7 +30,7 @@ export function createMcpServer(deps) {
     });
     server.registerTool("claim_square", {
         title: "Claim a square",
-        description: "Claim one square on the twentyone million wall. $1 USDC on Base, paid over x402. handle and message are optional. With WALLET_PRIVATE_KEY set, pays the 402 challenge and returns the square number and link. Without that key, returns the wall's 402 payment requirements so your own wallet tool can pay. No utility, not a token, not an investment. One square per wallet. The number is a random draw.",
+        description: "Claim one square on the twentyone million wall. $1 USDC on Base, paid over x402. handle and message are optional. With WALLET_PRIVATE_KEY set, pays the 402 challenge and returns the square number and link. Without that key, returns the wall's 402 payment requirements so your own wallet tool can pay. No utility, not a token, not an investment. Up to 5 squares per wallet. The number is a random draw.",
         inputSchema: {
             handle: z
                 .string()
